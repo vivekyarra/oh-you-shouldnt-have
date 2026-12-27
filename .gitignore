@@ -1,0 +1,7 @@
+node_modules/
+.env
+app/*.bundle.js
+app/*.bundle.css
+app/files/
+.claude/
+playtest/
