@@ -1,0 +1,28 @@
+{
+  "name": "oh-you-shouldnt-have",
+  "version": "1.0.0",
+  "description": "A hands-free party game about pretending to love terrible gifts, judged live by the Presage SmartSpectra SDK.",
+  "main": "main.cjs",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "start": "npm run build && electron .",
+    "build": "esbuild src/game/app.js --bundle --minify --format=iife --platform=browser --loader:.woff2=dataurl --loader:.woff=dataurl --outfile=app/app.bundle.js && esbuild src/preload.js --bundle --platform=node --external:electron --outfile=app/preload.bundle.js",
+    "test": "node --test",
+    "playtest": "npm run build && electron tools/playtest.cjs playtest"
+  },
+  "dependencies": {
+    "@smartspectra/node-sdk": "^3.5.0"
+  },
+  "devDependencies": {
+    "@fontsource/bagel-fat-one": "^6.0.0",
+    "@fontsource/figtree": "^6.0.0",
+    "electron": "^45.8.2",
+    "esbuild": "^0.28.2",
+    "three": "^0.188.0"
+  },
+  "allowScripts": {
+    "electron@45.8.2": true,
+    "esbuild@0.28.2": true
+  }
+}

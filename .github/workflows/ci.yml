@@ -1,0 +1,24 @@
+name: CI
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+      - name: Install
+        run: if [ -f package-lock.json ]; then npm ci --ignore-scripts --no-audit --no-fund; fi
+      - name: Unit tests
+        run: if [ -d test ]; then npm test; fi
+      - name: Build
+        run: if [ -f src/game/app.js ]; then node node_modules/esbuild/install.js; npm run build; fi
+      - name: No API key committed
+        run: "! git ls-files | grep -E '(^|/)\\.env$'"
